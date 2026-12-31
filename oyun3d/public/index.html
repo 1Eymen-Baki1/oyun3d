@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oyunumuz</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "/lib/three/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="sahne"></canvas>
+
+  <form id="giris">
+    <h1>Oyunumuz</h1>
+    <label for="isim">Adın</label>
+    <input id="isim" maxlength="16" autocomplete="off" autofocus>
+    <button>Oyuna gir</button>
+    <p>WASD: yürü · Shift: koş · Boşluk: zıpla · Fare: etrafa bak · M: ses</p>
+  </form>
+
+  <div id="bilgi" hidden>
+    <strong id="sayi"></strong>
+    <ul id="liste"></ul>
+  </div>
+  <div id="uyari" role="status" hidden></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

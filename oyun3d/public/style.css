@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #22303c;
+}
+
+#sahne { display: block; width: 100vw; height: 100vh; }
+
+#giris {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(340px, calc(100vw - 32px));
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+}
+#giris h1 { margin: 0 0 16px; font-size: 28px; line-height: 1.2; }
+#giris label { display: block; margin-bottom: 4px; font-weight: 600; }
+#giris input, #giris button {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  border-radius: 8px;
+}
+#giris input { border: 1px solid #8a97a3; }
+#giris button {
+  margin-top: 12px;
+  border: 0;
+  background: #22577a;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+#giris button:hover { background: #1a4562; }
+#giris p { margin: 16px 0 0; font-size: 14px; color: #4d5b67; }
+
+#bilgi {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  padding: 8px 12px;
+  background: rgb(255 255 255 / 85%);
+  border-radius: 8px;
+  font-size: 14px;
+  pointer-events: none;
+}
+#bilgi ul { margin: 0; padding: 0; list-style: none; }
+
+#uyari {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: #22303c;
+  color: #fff;
+  border-radius: 8px;
+}
