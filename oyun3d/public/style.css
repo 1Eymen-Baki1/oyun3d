@@ -62,3 +62,18 @@ body {
   color: #fff;
   border-radius: 8px;
 }
+
+/* Korku görünümü */
+body { font-family: Alegreya, Georgia, serif; color: #d9d3c4; background: #05070d; }
+#giris { background: rgb(9 11 16 / 92%); border: 1px solid #4a4438; border-radius: 3px; }
+#giris h1 { font-size: 40px; font-weight: 800; color: #e8e0cc; text-shadow: 0 0 18px #7a1f1f; }
+#giris label { margin-top: 8px; }
+#giris input { background: #14161c; color: #e8e0cc; border-color: #6b6455; border-radius: 2px; }
+#giris button { background: #6e1c1c; color: #f2ead8; border-radius: 2px; }
+#giris button:hover { background: #8a2424; }
+#giris input:disabled, #giris button:disabled { opacity: 0.45; cursor: default; }
+#giris button:disabled:hover { background: #6e1c1c; }
+#giris :focus-visible { outline: 2px solid #c9a86a; outline-offset: 2px; }
+#giris p { color: #a49d8d; }
+#bilgi { background: rgb(9 11 16 / 70%); }
+#uyari { background: #6e1c1c; }

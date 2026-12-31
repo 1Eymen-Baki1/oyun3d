@@ -1,14 +1,15 @@
 # Tasarım durumu
 
-**Biten**
-- Geçici harita: zemin, kutular, ağaçlar
-- Geçici karakter: renkli kapsül, isim etiketi
-- Giriş ekranı ve oyuncu listesi
+**Biten (Bölüm 1)**
+- Gece havası: koyu gökyüzü, ay, ay ışığı, sis
+- Toprak zemin ve yol (dokular kodla üretiliyor), kuru ağaçlar
+- Köy: 5 kapalı ev, ilk harabe ev, kuyu, mezarlık, çıkış kapısı
+- Korku giriş ekranı, "Oda kur" ve "Odaya katıl" tasarımı (yazı tipi: Alegreya, Google Fonts, OFL)
 
 **Sırada**
-- [ ] Oyunun genel stiline karar vermek (renkler, dönem, hava)
-- [ ] Gerçek karakter modeli
-- [ ] Gerçek harita
+- [ ] Birinci şahıs kamera ve fener gelince ışık ayarı
+- [ ] Daha gerçekçi doku ve modeller (CC0), `.glb` desteği gelince
 
 **Diğerlerine not**
-- Yok
+- Backend: `#oda-kur` şimdilik eskisi gibi oyuna sokuyor. `#oda-kodu` ve `#odaya-katil` kapalı duruyor, bağlayınca `disabled` kaldırılmalı.
+- `ENGELLER` yenilendi; yeni türler: ev, duvar, kuyu, mezar, kapi, agac. Renk alanı yok.

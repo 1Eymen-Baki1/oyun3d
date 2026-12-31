@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oyunumuz</title>
+  <title>Lanetli Köy</title>
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;800&display=swap">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
     { "imports": { "three": "/lib/three/three.module.js" } }
@@ -14,10 +15,13 @@
   <canvas id="sahne"></canvas>
 
   <form id="giris">
-    <h1>Oyunumuz</h1>
+    <h1>Lanetli Köy</h1>
     <label for="isim">Adın</label>
     <input id="isim" maxlength="16" autocomplete="off" autofocus>
-    <button>Oyuna gir</button>
+    <button id="oda-kur">Oda kur</button>
+    <label for="oda-kodu">Oda kodu</label>
+    <input id="oda-kodu" maxlength="6" autocomplete="off" disabled>
+    <button id="odaya-katil" type="button" disabled>Odaya katıl (yakında)</button>
     <p>WASD: yürü · Shift: koş · Boşluk: zıpla · Fare: etrafa bak · M: ses</p>
   </form>
 
