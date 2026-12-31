@@ -6,13 +6,15 @@
 - Bağlantı kopunca otomatik yeniden bağlanma
 - Olay sistemi (`olaylar.js`)
 
-**Sırada**
-- [ ] Oyunun kuralları (önce fikre birlikte karar verilecek)
-- [ ] İnternette yayınlamak (GitHub Pages sunucu çalıştıramaz, Node.js destekleyen bir hosting gerekir)
+**Sırada (Bölüm 1)**
+- [ ] 3D model (`.glb`) yükleme desteği
+- [ ] Birinci şahıs kamera ve el feneri
+- [ ] Özel oda, oda kodu ve davet linki
 
 **Bilinen eksikler**
 - Sunucu konumlara güveniyor, hile kontrolü yok
 - Telefon ve tablet kontrolü yok
 
 **Diğerlerine not**
-- Yok
+- Tasarım: `.glb` yükleme hazır olana kadar gece havası, zemin ve köy yerleşimiyle başla.
+- Ses: `fener` olayı henüz yok, sesini şimdiden hazırlayabilirsin.
