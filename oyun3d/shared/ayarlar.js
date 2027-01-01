@@ -12,6 +12,22 @@ export const AYAR = {
   GUNCELLEME_HZ: 20, // saniyede kaç kez konum gönderilir
 };
 
+// Canavarın ayarları. Uzaklıklar metre, hızlar saniyede metre.
+// Karşılaştırmak için: oyuncu 7 ile yürür, 11 ile koşar.
+export const CANAVAR = {
+  DOLASMA_HIZI: 2.4,
+  SUPHE_HIZI: 4,
+  KOVALAMA_HIZI: 8.5,
+  GORME: 13, // fenerin kapalıyken seni bu uzaklıktan görür
+  FENERLI_GORME: 23, // fenerin açıkken
+  YURUME_DUYMA: 6,
+  KOSMA_DUYMA: 20,
+  SALDIRI_MENZILI: 2.4,
+  UNUTMA: 6, // seni bu kadar saniye görmezse bırakır
+  DUSME_SURESI: 4, // yakalanan kaç saniye yerde kalır
+  KORUNMA: 8, // girince ve kalkınca kaç saniye görünmezsin
+};
+
 // Haritadaki engeller. x/z: konum, en/boy: genişlik, yukseklik: yükseklik
 // Yeni kutu eklemek için bir satır kopyalayıp sayıları değiştirmen yeterli.
 export const ENGELLER = [

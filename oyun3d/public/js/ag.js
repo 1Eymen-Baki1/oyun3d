@@ -24,7 +24,9 @@ export class Ag {
         this.olaylar.uyari("");
         this.olaylar.hosgeldin(mesaj.oyuncu);
       } else if (mesaj.t === "durum") {
-        this.olaylar.durum(mesaj.oyuncular);
+        this.olaylar.durum(mesaj.oyuncular, mesaj.canavar);
+      } else if (mesaj.t === "kalk") {
+        this.olaylar.kalk(mesaj);
       } else if (mesaj.t === "dolu") {
         dolu = true;
         ws.close();

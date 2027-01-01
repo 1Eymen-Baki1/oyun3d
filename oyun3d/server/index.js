@@ -47,7 +47,14 @@ wss.on("connection", (ws) => {
   });
 });
 
-setInterval(() => oda.yayinla(), 1000 / AYAR.GUNCELLEME_HZ);
+let onceki = performance.now();
+setInterval(() => {
+  const simdi = performance.now();
+  const dt = Math.min((simdi - onceki) / 1000, 0.2);
+  onceki = simdi;
+  oda.guncelle(dt);
+  oda.yayinla();
+}, 1000 / AYAR.GUNCELLEME_HZ);
 
 // Bağlantısı sessizce kopan oyuncuları temizle.
 setInterval(() => {

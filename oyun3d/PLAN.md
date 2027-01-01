@@ -32,10 +32,10 @@ Başlangıç önerileri (lider değiştirebilir):
 
 Tasarımın Bölüm 1 işleri bitti. Backend'i beklemeden bu işe **şimdi** başlayabilir, Bölüm 2'nin açılması gerekmez.
 
-- [ ] Canavarın görünüşü: uzun boylu, sıska, kolları fazla uzun, karanlıkta parlayan gözler. Özgün olsun, bilinen bir oyun veya film canavarına benzemesin
-- [ ] Dört hareket: bekleme, yavaş yürüme, koşma, saldırma
-- [ ] Sis ve karanlıkta uzaktan ürkütücü bir siluet olarak seçilsin
-- [ ] Deneme sayfası: canavarı tek başına gösteren, dört hareketi düğmelerle değiştiren bir sayfa
+- [x] Canavarın görünüşü: uzun boylu, sıska, kolları fazla uzun, karanlıkta parlayan gözler. Özgün olsun, bilinen bir oyun veya film canavarına benzemesin
+- [x] Dört hareket: bekleme, yavaş yürüme, koşma, saldırma
+- [x] Sis ve karanlıkta uzaktan ürkütücü bir siluet olarak seçilsin
+- [x] Deneme sayfası: canavarı tek başına gösteren, dört hareketi düğmelerle değiştiren bir sayfa
 
 **Dosyalar (tasarımın):** `public/js/canavar.js` ve `public/canavar-deneme.html`. Deneme sayfası http://localhost:3000/canavar-deneme.html adresinden açılır.
 
@@ -81,11 +81,11 @@ Hedef: Baştan sona oynanan, kazanılıp kaybedilen bir oyun.
 
 **Backend ve lider**
 - [ ] Anahtarlar her oyunda rastgele evlere yerleşir, E tuşuyla alınır
-- [ ] Canavar: dolaşma, görme, duyma, kovalama. Sunucu yönetir
+- [x] Canavar: dolaşma, görme, duyma, kovalama. Sunucu yönetir
 - [ ] Yakalanma, arkadaşını kaldırma, kazanma ve kaybetme
 
 **Tasarım**
-- [ ] Canavar modeli ve hareketleri (yukarıdaki "Tasarımcının yeni işi")
+- [x] Canavar modeli ve hareketleri (yukarıdaki "Tasarımcının yeni işi")
 - [ ] Oyuncu modeli (arkadaşların seni böyle görür)
 - [ ] Diğer evler ve içleri, anahtar, kilitli kapı
 - [ ] Ekrandaki anahtar sayısı, kazanma ve kaybetme ekranları
@@ -129,11 +129,6 @@ Hazır olanlar `CLAUDE.md` tablosunda. Aşağıdakiler henüz yok, backend ekled
 | `anahtar_alindi` | Anahtar alınınca | `{ kalan }` | 2 |
 | `kilit_acildi` | Kapıdaki bir kilit açılınca | `{ kalan }` | 2 |
 | `kapi_acildi` | Çıkış kapısı açılınca | yok | 2 |
-| `canavar_yeri` | Canavar hareket ettikçe | `{ uzaklik }` | 2 |
-| `kovalama_basladi` | Canavar seni kovalamaya başlayınca | yok | 2 |
-| `kovalama_bitti` | Canavar seni kaybedince | yok | 2 |
-| `yakalandi` | Bir oyuncu yere düşünce | `{ id, sen }` | 2 |
-| `kaldirildi` | Bir oyuncu kaldırılınca | `{ id, sen }` | 2 |
 | `kazandiniz` | Oyun kazanılınca | yok | 2 |
 | `kaybettiniz` | Herkes düşünce | yok | 2 |
 
