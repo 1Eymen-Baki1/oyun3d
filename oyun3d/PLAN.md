@@ -57,8 +57,8 @@ Canavarı oyuna eklemek, hareket ettirmek ve yapay zekâsı backend'in işi. `ma
 Hedef: Bir odada buluşup karanlık köyde el feneriyle dolaşmak.
 
 **Backend ve lider**
-- [ ] 3D model (`.glb`) yükleme desteği
-- [ ] Birinci şahıs kamera ve el feneri (F tuşu)
+- [x] 3D model (`.glb`) yükleme desteği
+- [x] Birinci şahıs kamera ve el feneri (F tuşu)
 - [ ] Özel oda: "Oda kur" ve "Odaya katıl", oda kodu, davet linki
 - [ ] Oda başına en fazla 4 oyuncu, odalar birbirini görmez
 
@@ -126,7 +126,6 @@ Hazır olanlar `CLAUDE.md` tablosunda. Aşağıdakiler henüz yok, backend ekled
 
 | Olay | Ne zaman | Yanında gelen bilgi | Bölüm |
 |---|---|---|---|
-| `fener` | El feneri açılıp kapanınca | `{ acik }` | 1 |
 | `anahtar_alindi` | Anahtar alınınca | `{ kalan }` | 2 |
 | `kilit_acildi` | Kapıdaki bir kilit açılınca | `{ kalan }` | 2 |
 | `kapi_acildi` | Çıkış kapısı açılınca | yok | 2 |

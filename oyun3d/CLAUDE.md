@@ -16,9 +16,9 @@ Koddaki isimler ve yorumlar Türkçe. Nasıl çalıştırılacağı `README.md` 
 
 | Rol | Dosyalar |
 |---|---|
-| Tasarım | `public/index.html`, `public/style.css`, `public/js/dunya.js`, `public/js/karakter.js`, `public/js/arayuz.js`, `public/modeller/` |
+| Tasarım | `public/index.html`, `public/style.css`, `public/js/dunya.js`, `public/js/karakter.js`, `public/js/arayuz.js`, `public/js/canavar.js`, `public/canavar-deneme.html`, `public/modeller/` |
 | Ses | `public/js/ses.js`, `public/sesler/` |
-| Backend ve lider | `PLAN.md`, `CLAUDE.md`, `README.md`, `server/`, `shared/`, `public/js/ag.js`, `public/js/kontrol.js`, `public/js/main.js`, `public/js/olaylar.js`, `package.json` |
+| Backend ve lider | `PLAN.md`, `CLAUDE.md`, `README.md`, `server/`, `shared/`, `public/js/ag.js`, `public/js/kontrol.js`, `public/js/main.js`, `public/js/olaylar.js`, `public/js/fener.js`, `public/js/model.js`, `package.json` |
 
 - Yalnızca kullanıcının rolüne ait dosyaları değiştir.
 - Başka bir alanda değişiklik gerekiyorsa o dosyaya dokunma. Kullanıcıya, ilgili arkadaşına gönderebileceği kısa bir mesaj yaz: hangi dosyada ne gerekiyor ve neden.
@@ -40,8 +40,17 @@ Oyunda bir şey olunca `olaylar.js` ile duyurulur, isteyen bölüm dinler:
 | `adim` | Yürürken her adımda |
 | `zipla` | Zıplayınca |
 | `yere_indi` | Yere inince |
+| `fener` | Kendi fenerini açıp kapatınca, `{ acik }` bilgisiyle gelir |
 
 Backend yeni bir olay eklerse bu tabloya da yazar.
+
+## Hazır 3D model kullanmak
+
+Dosyayı `public/modeller/` içine koy, sonra:
+
+    import { modelYukle } from "./model.js";
+    const { model, animasyonlar } = await modelYukle("harabe_ev_1.glb");
+    grup.add(model);
 
 ## İşi bitirirken
 

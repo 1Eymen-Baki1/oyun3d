@@ -26,6 +26,8 @@ export class Oda {
       y: 0,
       z: yuvarla((Math.random() - 0.5) * 6),
       aci: 0,
+      bakis: 0, // yukarı-aşağı bakış
+      fener: true,
     };
     this.oyuncular.set(id, oyuncu);
     ws.send(JSON.stringify({ t: "hosgeldin", oyuncu: this.ozet(oyuncu) }));
@@ -38,16 +40,18 @@ export class Oda {
     console.log(`- ${oyuncu.isim} çıktı (${this.oyuncular.size} kişi)`);
   }
 
-  hareket(oyuncu, { x, y, z, aci }) {
-    if (![x, y, z, aci].every(Number.isFinite)) return;
+  hareket(oyuncu, { x, y, z, aci, bakis, fener }) {
+    if (![x, y, z, aci, bakis].every(Number.isFinite)) return;
     oyuncu.x = yuvarla(sinirla(x, -AYAR.HARITA, AYAR.HARITA));
     oyuncu.y = yuvarla(sinirla(y, 0, 50));
     oyuncu.z = yuvarla(sinirla(z, -AYAR.HARITA, AYAR.HARITA));
     oyuncu.aci = yuvarla(aci);
+    oyuncu.bakis = yuvarla(sinirla(bakis, -1.6, 1.6));
+    oyuncu.fener = fener === true;
   }
 
-  ozet({ id, isim, renk, x, y, z, aci }) {
-    return { id, isim, renk, x, y, z, aci };
+  ozet({ id, isim, renk, x, y, z, aci, bakis, fener }) {
+    return { id, isim, renk, x, y, z, aci, bakis, fener };
   }
 
   yayinla() {

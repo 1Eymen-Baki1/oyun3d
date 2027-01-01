@@ -1,10 +1,12 @@
-// Kontrol: klavye, fare, yürüme, zıplama, çarpışma ve kamera.
+// Kontrol: klavye, fare, yürüme, zıplama, çarpışma, fener tuşu ve birinci şahıs kamera.
 import * as THREE from "three";
 import { AYAR, ENGELLER } from "/shared/ayarlar.js";
 import { yay } from "./olaylar.js";
 
 const YARICAP = 0.4;
 const ADIM_UZUNLUGU = 2.4;
+const GOZ_YUKSEKLIGI = 1.6;
+const SALLANMA = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.045;
 const OYUN_TUSLARI = new Set([
   "KeyW", "KeyA", "KeyS", "KeyD", "Space", "ShiftLeft",
   "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",
@@ -14,7 +16,9 @@ const ustunde = (e, x, z) =>
   Math.abs(x - e.x) < e.en / 2 + YARICAP && Math.abs(z - e.z) < e.boy / 2 + YARICAP;
 
 export class Kontrol {
-  constructor(canvas) {
+  constructor(canvas, kilitDegisti) {
+    this.canvas = canvas;
+    this.kilitDegisti = kilitDegisti;
     this.konum = new THREE.Vector3();
     this.aci = 0;
     this.dikeyHiz = 0;
@@ -23,10 +27,17 @@ export class Kontrol {
     this.aktif = false;
     this.tuslar = new Set();
     this.bakisYan = 0;
-    this.bakisDik = 0.35;
+    this.bakisDik = 0; // artı yukarı, eksi aşağı
+    this.fenerAcik = true;
+    this.sallanma = 0;
 
     addEventListener("keydown", (e) => {
-      if (!this.aktif || !OYUN_TUSLARI.has(e.code)) return;
+      if (!this.aktif) return;
+      if (e.code === "KeyF" && !e.repeat) {
+        this.fenerAcik = !this.fenerAcik;
+        yay("fener", { acik: this.fenerAcik });
+      }
+      if (!OYUN_TUSLARI.has(e.code)) return;
       e.preventDefault();
       this.tuslar.add(e.code);
     });
@@ -34,19 +45,31 @@ export class Kontrol {
     addEventListener("blur", () => this.tuslar.clear());
 
     // Tıklayınca fare kilitlenir (Esc bırakır). Kilit yoksa basılı tutup sürükle.
-    canvas.addEventListener("click", () => {
-      if (this.aktif) canvas.requestPointerLock?.()?.catch?.(() => {});
+    canvas.addEventListener("click", () => this.fareyiKilitle());
+    document.addEventListener("pointerlockchange", () => {
+      if (this.aktif) this.kilitDegisti(document.pointerLockElement === canvas);
     });
     canvas.addEventListener("mousemove", (e) => {
       if (document.pointerLockElement !== canvas && !e.buttons) return;
-      this.bakisYan -= e.movementX * 0.003;
-      this.bakisDik = THREE.MathUtils.clamp(this.bakisDik + e.movementY * 0.003, -0.2, 1.3);
+      // Tarayıcı arada bir çok büyük, hatalı bir hareket gönderir. Onu atla.
+      if (Math.abs(e.movementX) > 400 || Math.abs(e.movementY) > 400) return;
+      this.bakisYan -= e.movementX * 0.0022;
+      this.bakisDik = THREE.MathUtils.clamp(this.bakisDik - e.movementY * 0.0022, -1.45, 1.45);
     });
   }
 
   basla({ x, y, z }) {
     this.konum.set(x, y, z);
     this.aktif = true;
+  }
+
+  async fareyiKilitle() {
+    if (!this.aktif || document.pointerLockElement === this.canvas) return;
+    try {
+      await this.canvas.requestPointerLock();
+    } catch {
+      this.kilitDegisti(false);
+    }
   }
 
   basili(...kodlar) {
@@ -61,6 +84,8 @@ export class Kontrol {
     const ileri = this.basili("KeyW", "ArrowUp") - this.basili("KeyS", "ArrowDown");
     const yana = this.basili("KeyD", "ArrowRight") - this.basili("KeyA", "ArrowLeft");
     const p = this.konum;
+    this.aci = this.bakisYan; // arkadaşların nereye baktığını görür
+    let gidilen = 0;
 
     if (ileri || yana) {
       const sin = Math.sin(this.bakisYan);
@@ -80,14 +105,17 @@ export class Kontrol {
       const yeniZ = THREE.MathUtils.clamp(p.z + dz * adim, -sinir, sinir);
       if (!this.carpiyor(p.x, yeniZ)) p.z = yeniZ;
 
-      this.aci = Math.atan2(-dx, -dz);
-
-      if (this.yerde) this.yurunen += Math.hypot(p.x - eskiX, p.z - eskiZ);
+      gidilen = Math.hypot(p.x - eskiX, p.z - eskiZ);
+      if (this.yerde) this.yurunen += gidilen;
       if (this.yurunen >= ADIM_UZUNLUGU) {
         this.yurunen = 0;
         yay("adim");
       }
     }
+
+    // Yürürken baş hafif sallanır, durunca yumuşakça düzelir.
+    const hedef = this.yerde && gidilen > 0 ? 1 : 0;
+    this.sallanma += (hedef - this.sallanma) * Math.min(1, dt * 8);
 
     if (this.yerde && this.basili("Space")) {
       this.dikeyHiz = AYAR.ZIPLAMA;
@@ -110,14 +138,9 @@ export class Kontrol {
   }
 
   kamerayiYerlestir(kamera) {
-    const uzaklik = 7;
     const { x, y, z } = this.konum;
-    const yatay = Math.cos(this.bakisDik) * uzaklik;
-    kamera.position.set(
-      x + Math.sin(this.bakisYan) * yatay,
-      Math.max(0.3, y + 1.5 + Math.sin(this.bakisDik) * uzaklik),
-      z + Math.cos(this.bakisYan) * yatay,
-    );
-    kamera.lookAt(x, y + 1.5, z);
+    const adim = (this.yurunen / ADIM_UZUNLUGU) * Math.PI;
+    kamera.position.set(x, y + GOZ_YUKSEKLIGI - Math.sin(adim) * SALLANMA * this.sallanma, z);
+    kamera.rotation.set(this.bakisDik, this.bakisYan, 0, "YXZ");
   }
 }

@@ -14,6 +14,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const app = express();
 app.use(express.static(join(KOK, "public")));
 app.use("/shared", express.static(join(KOK, "shared")));
+app.use("/lib/three/addons", express.static(join(KOK, "node_modules/three/examples/jsm")));
 app.use("/lib/three", express.static(join(KOK, "node_modules/three/build")));
 
 const http = createServer(app);

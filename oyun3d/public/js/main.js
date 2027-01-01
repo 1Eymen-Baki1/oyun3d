@@ -4,6 +4,7 @@ import { AYAR } from "/shared/ayarlar.js";
 import { dunyaKur } from "./dunya.js";
 import { Karakter } from "./karakter.js";
 import { Kontrol } from "./kontrol.js";
+import { Fenerler } from "./fener.js";
 import { Ag } from "./ag.js";
 import { arayuz } from "./arayuz.js";
 import { sesKur } from "./ses.js";
@@ -15,7 +16,7 @@ cizici.setPixelRatio(Math.min(devicePixelRatio, 2));
 cizici.shadowMap.enabled = true;
 
 const sahne = new THREE.Scene();
-const kamera = new THREE.PerspectiveCamera(65, 1, 0.1, 200);
+const kamera = new THREE.PerspectiveCamera(72, 1, 0.1, 200);
 dunyaKur(sahne);
 sesKur();
 
@@ -27,8 +28,12 @@ function boyutla() {
 addEventListener("resize", boyutla);
 boyutla();
 
-const kontrol = new Kontrol(canvas);
+const fenerler = new Fenerler(sahne);
+const kontrol = new Kontrol(canvas, (kilitli) => {
+  arayuz.uyar(kilitli ? "" : "Etrafa bakmak için ekrana tıkla.");
+});
 const karakterler = new Map(); // id -> Karakter
+let sonDurum = []; // sunucudan gelen son oyuncu listesi
 let benimId = null;
 let ilkDurum = true; // girdiğimizde zaten içeride olanlar için olay yayma
 
@@ -45,9 +50,11 @@ const ag = new Ag({
     benimId = oyuncu.id;
     ilkDurum = true;
     arayuz.oyunaGir();
+    kontrol.fareyiKilitle();
     yay("oyuna_girdi");
   },
   durum(oyuncular) {
+    sonDurum = oyuncular;
     const gelenler = new Set();
     for (const o of oyuncular) {
       gelenler.add(o.id);
@@ -55,6 +62,7 @@ const ag = new Ag({
       if (!k) {
         k = new Karakter(sahne, o);
         karakterler.set(o.id, k);
+        if (o.id === benimId) k.grup.visible = false; // birinci şahıs: kendini görmezsin
         if (!ilkDurum && o.id !== benimId) yay("oyuncu_girdi", o);
       }
       if (o.id !== benimId) k.hedefVer(o);
@@ -92,5 +100,13 @@ cizici.setAnimationLoop((simdi) => {
   for (const [id, k] of karakterler) if (id !== benimId) k.yumusat(dt);
 
   kontrol.kamerayiYerlestir(kamera);
+  fenerler.benimkiniGuncelle(kamera, kontrol.fenerAcik, dt);
+  const yananlar = [];
+  for (const o of sonDurum) {
+    const k = karakterler.get(o.id);
+    if (!k || o.id === benimId || !o.fener) continue;
+    yananlar.push({ konum: k.grup.position, aci: k.grup.rotation.y, bakis: o.bakis });
+  }
+  fenerler.digerleriniGuncelle(yananlar, kamera);
   cizici.render(sahne, kamera);
 });

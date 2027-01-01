@@ -44,7 +44,9 @@ export class Ag {
     if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(mesaj));
   }
 
-  konumGonder({ konum, aci }) {
-    this.gonder({ t: "hareket", x: konum.x, y: konum.y, z: konum.z, aci });
+  konumGonder({ konum, aci, bakisDik, fenerAcik }) {
+    this.gonder({
+      t: "hareket", x: konum.x, y: konum.y, z: konum.z, aci, bakis: bakisDik, fener: fenerAcik,
+    });
   }
 }
