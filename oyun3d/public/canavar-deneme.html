@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canavar deneme</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #05070d; color: #d9d3c4; font-family: system-ui, sans-serif; }
+    #panel { position: fixed; left: 12px; bottom: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button { background: #1b1d24; color: inherit; border: 1px solid #6b6455; padding: 8px 14px; cursor: pointer; }
+    button[aria-pressed="true"] { background: #6e1c1c; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "/lib/three/three.module.js", "three/addons/": "/lib/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="panel">
+    <button data-ad="bekle" aria-pressed="true">Bekle</button>
+    <button data-ad="yuru">Yürü</button>
+    <button data-ad="kos">Koş</button>
+    <button data-ad="saldir">Saldır</button>
+    <label>Uzaklık <input id="uzak" type="range" min="3" max="30" value="6"></label>
+    <label><input id="isik" type="checkbox"> Fener</label>
+    <span>Döndürmek için sürükle</span>
+  </div>
+  <script type="module">
+    import * as THREE from "three";
+    import { dunyaKur } from "./js/dunya.js";
+    import { Canavar } from "./js/canavar.js";
+
+    const cizici = new THREE.WebGLRenderer({ antialias: true });
+    cizici.setSize(innerWidth, innerHeight);
+    cizici.shadowMap.enabled = true;
+    document.body.prepend(cizici.domElement);
+    const sahne = new THREE.Scene();
+    dunyaKur(sahne);
+    const kamera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.1, 300);
+    const fener = new THREE.SpotLight(0xfff0d0, 60, 35, 0.45, 0.5, 1.2);
+    kamera.add(fener, fener.target);
+    fener.target.position.set(0, 0, -1);
+    fener.visible = false;
+    sahne.add(kamera);
+
+    const canavar = new Canavar(sahne);
+    let donus = 0.5;
+    canavar.yerlestir({ x: 0, y: 0, z: 0, aci: 0 });
+
+    for (const b of document.querySelectorAll("button")) {
+      b.onclick = () => {
+        canavar.hareket(b.dataset.ad);
+        for (const d of document.querySelectorAll("button")) d.setAttribute("aria-pressed", d === b);
+      };
+    }
+    const uzak = document.querySelector("#uzak");
+    document.querySelector("#isik").onchange = (e) => (fener.visible = e.target.checked);
+    cizici.domElement.onpointermove = (e) => { if (e.buttons) donus += e.movementX * 0.01; };
+    addEventListener("resize", () => {
+      kamera.aspect = innerWidth / innerHeight;
+      kamera.updateProjectionMatrix();
+      cizici.setSize(innerWidth, innerHeight);
+    });
+
+    const saat = new THREE.Clock();
+    cizici.setAnimationLoop(() => {
+      canavar.guncelle(Math.min(saat.getDelta(), 0.05));
+      const u = Number(uzak.value);
+      // Kamera oyuncunun göz hizasında, canavarın etrafında döner
+      kamera.position.set(Math.sin(donus) * u, 1.65, -Math.cos(donus) * u);
+      kamera.lookAt(0, 1.5, 0);
+      cizici.render(sahne, kamera);
+    });
+  </script>
+</body>
+</html>
